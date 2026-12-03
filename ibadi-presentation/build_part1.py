@@ -9,7 +9,7 @@ from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
 from pptx.oxml.ns import qn
 from lxml import etree
 
-BG = "101C2E"; GOLD = "D4A64A"; CREAM = "F3EBDD"; MUTED = "8C9AB0"
+BG = "101C2E"; GOLD = "D4A64A"; CREAM = "F3EBDD"; MUTED = "A6B3C5"
 ALI = "2F8F6B"; MUAW = "B8643C"; MUH = "7A5BA6"; QAADA = "1F9AA5"; AZ = "9E2F3A"
 FONT = "Arial"
 
@@ -69,12 +69,12 @@ def circle(sl, key, cx, cy, d, color, alpha=None, ring=None):
 
 def label(sl, key, cx, y, w, main, sub=None, color=CREAM, size=22):
     paras = [[(main, {"bold": True, "size": size, "color": color})]]
-    if sub: paras.append([(sub, {"size": 15, "color": MUTED})])
+    if sub: paras.append([(sub, {"size": 17, "color": MUTED})])
     text(sl, f"!!{key}_t", cx - w / 2, y, w, 0.9 if sub else 0.5, paras, anchor=MSO_ANCHOR.TOP)
 
 def caption(sl, title, sub):
     text(sl, "!!cap", 0.7, 0.45, 11.9, 0.7, title, size=34, bold=True, color=GOLD, align=PP_ALIGN.RIGHT)
-    text(sl, "!!capsub", 0.7, 1.15, 11.9, 0.5, sub, size=18, color=CREAM, align=PP_ALIGN.RIGHT)
+    text(sl, "!!capsub", 0.7, 1.15, 11.9, 0.5, sub, size=20, color=CREAM, align=PP_ALIGN.RIGHT)
 
 STEPS = ["البداية", "صفين ٣٧هـ", "التحكيم", "المحكِّمة", "مفترق الطريق", "الإباضية"]
 def timeline(sl, active):
@@ -85,7 +85,7 @@ def timeline(sl, active):
         cx = x1 - i * (x1 - x0) / (n - 1)          # right-to-left
         done = i <= active
         circle(sl, f"tl{i}", cx, y, 0.16, GOLD if done else MUTED)
-        text(sl, f"!!tl{i}_t", cx - 0.9, y + 0.14, 1.8, 0.35, s, size=13,
+        text(sl, f"!!tl{i}_t", cx - 1.0, y + 0.14, 2.0, 0.38, s, size=15,
              color=CREAM if i == active else MUTED, bold=(i == active))
     cx = x1 - active * (x1 - x0) / (n - 1)
     circle(sl, "now", cx, y, 0.36, GOLD, alpha=35)
@@ -132,7 +132,7 @@ text(sl, "!!cap", 0.7, 2.3, 11.9, 1.3, "المذهب الإباضي", size=66, b
 text(sl, "!!capsub", 0.7, 3.65, 11.9, 0.6, "النشأة · سبب التسمية · أئمة المذهب", size=24, color=CREAM)
 circle(sl, "c2", 6.667, 5.1, 0.28, GOLD)
 circle(sl, "c1", 6.667, 5.1, 0.28, GOLD)
-text(sl, "!!hint", 0.7, 5.55, 11.9, 0.5, "قصة تبدأ في صِفِّين...", size=18, color=MUTED)
+text(sl, "!!hint", 0.7, 5.55, 11.9, 0.5, "قصة تبدأ في صِفِّين...", size=20, color=MUTED)
 
 # ---------------- Slide 2: one ummah ----------------
 sl = new_slide(
@@ -178,8 +178,8 @@ figs_in(sl, ["f5", "f6", "f7"], 3.0, 4.35, 0.85)
 scale(sl, 6.667, 3.3)
 person(sl, "f4", 7.75, 5.25, 0.9, ALI)
 person(sl, "f8", 5.58, 5.25, 0.9, MUAW)
-text(sl, "!!f4_t", 6.95, 5.35, 1.6, 0.7, ["أبو موسى", "الأشعري"], size=14, bold=True)
-text(sl, "!!f8_t", 4.78, 5.35, 1.6, 0.7, ["عمرو", "بن العاص"], size=14, bold=True)
+text(sl, "!!f4_t", 6.95, 5.35, 1.6, 0.7, ["أبو موسى", "الأشعري"], size=16, bold=True)
+text(sl, "!!f8_t", 4.78, 5.35, 1.6, 0.7, ["عمرو", "بن العاص"], size=16, bold=True)
 text(sl, "!!sc_t", 5.67, 2.25, 2.0, 0.4, "الحَكَمان", size=16, color=GOLD, bold=True)
 timeline(sl, 2)
 
@@ -218,13 +218,13 @@ circle(sl, "c5", 3.4, 4.55, 1.6, AZ, alpha=40, ring=AZ)
 circle(sl, "c4", 9.93, 4.55, 1.6, QAADA, alpha=40, ring=QAADA)
 person(sl, "f2", 3.4, 4.95, 0.95)
 person(sl, "f1", 9.93, 4.95, 0.95)
-text(sl, "!!c5_t", 0.6, 5.5, 5.6, 1.1,
+text(sl, "!!c5_t", 0.3, 5.5, 6.2, 1.1,
      [[("الأزارقة (الخوارج)", {"bold": True, "size": 22, "color": CREAM})],
-      [("نافع بن الأزرق: حكم بشرك المخالفين ← المواجهة المسلحة", {"size": 15, "color": "E7B3B9"})]],
+      [("نافع بن الأزرق: حكم بشرك المخالفين ← مواجهة مسلحة", {"size": 17, "color": "E7B3B9"})]],
      anchor=MSO_ANCHOR.TOP)
 text(sl, "!!c4_t", 7.13, 5.5, 5.6, 1.1,
      [[("القَعَدة", {"bold": True, "size": 22, "color": CREAM})],
-      [("قعدوا عن المواجهة المسلحة ولم يكفّروا المخالفين", {"size": 15, "color": "A9E0E5"})]],
+      [("قعدوا عن المواجهة المسلحة ولم يكفّروا المخالفين", {"size": 17, "color": "A9E0E5"})]],
      anchor=MSO_ANCHOR.TOP)
 timeline(sl, 4)
 
@@ -238,21 +238,21 @@ caption(sl, "ومن القَعَدة… نشأ المذهب الإباضي", "ع
 circle(sl, "c3", 12.0, 2.15, 0.7, MUH, alpha=25)
 circle(sl, "c5", 1.3, 2.3, 0.9, AZ, alpha=25)
 person(sl, "f2", 1.3, 2.5, 0.5, color="B9C2CF")
-text(sl, "!!c5_t", 0.4, 2.85, 1.8, 0.4, "الأزارقة", size=14, color=MUTED, bold=True)
-text(sl, "!!c3_t", 11.1, 2.55, 1.8, 0.4, "المحكِّمة", size=14, color=MUTED, bold=True)
+text(sl, "!!c5_t", 0.4, 2.85, 1.8, 0.4, "الأزارقة", size=16, color=MUTED, bold=True)
+text(sl, "!!c3_t", 11.1, 2.55, 1.8, 0.4, "المحكِّمة", size=16, color=MUTED, bold=True)
 circle(sl, "c4", 9.6, 4.25, 3.3, QAADA, alpha=35, ring=QAADA)
 text(sl, "!!c4_t", 8.1, 2.85, 3.0, 0.5, "الإباضية", size=28, bold=True)
 person(sl, "f1", 10.2, 4.75, 1.15, GOLD)
 person(sl, "f9", 9.0, 4.75, 1.0, CREAM)
-text(sl, "!!f1_t", 9.45, 4.85, 1.5, 0.7, ["جابر", "بن زيد"], size=15, bold=True, color=GOLD)
-text(sl, "!!f9_t", 8.25, 4.85, 1.5, 0.7, ["عبد الله", "بن إباض"], size=15, bold=True)
+text(sl, "!!f1_t", 9.45, 4.85, 1.5, 0.7, ["جابر", "بن زيد"], size=17, bold=True, color=GOLD)
+text(sl, "!!f9_t", 8.25, 4.85, 1.5, 0.7, ["عبد الله", "بن إباض"], size=17, bold=True)
 q = shape(sl, MSO_SHAPE.ROUNDED_RECTANGLE, "!!quote", 1.0, 3.35, 6.1, 2.85, "18294A")
 q.adjustments[0] = 0.08
 text(sl, "!!quote_t", 1.3, 3.5, 5.5, 2.55,
      [[("قال ابن إباض عن نافع بن الأزرق:", {"size": 16, "color": GOLD, "bold": True})],
       [("«قاتله الله، أي رأي رأى؟ صدق نافع لو كان القوم مشركين كان أصوب الناس رأيًا، "
         "ولكنه قد كذب فيما يقول، إن القوم برآء من الشرك»", {"size": 18, "color": CREAM})],
-      [("← نص مبكر في براءة الإباضية من الخوارج", {"size": 15, "color": "A9E0E5", "bold": True})]],
+      [("← نص مبكر في براءة الإباضية من الخوارج", {"size": 17, "color": "A9E0E5", "bold": True})]],
      align=PP_ALIGN.RIGHT, spacing=8)
 timeline(sl, 5)
 

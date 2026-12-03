@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Part 1: the animated arbitration story (Morph transitions)."""
+"""Lesson 9 deck: the arbitration story (part 1) and the lesson, printed pages 2-10 (part 2). Morph transitions."""
 import copy
 from pptx import Presentation
 from pptx.util import Inches, Pt, Emu
@@ -33,6 +33,32 @@ def shape(sl, kind, name, x, y, w, h, color, alpha=None, line=None, rot=0):
     s.shadow.inherit = False
     s.rotation = rot
     if s.has_text_frame: s.text_frame.text = ""
+    return s
+
+def fill_tf(tf, runs, size=18, color=CREAM, bold=False, align=PP_ALIGN.CENTER, spacing=None):
+    paras = runs if isinstance(runs, list) else [runs]
+    for i, para in enumerate(paras):
+        p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
+        p.alignment = align
+        p._p.get_or_add_pPr().set("rtl", "1")
+        if spacing: p.space_after = Pt(spacing)
+        parts = para if isinstance(para, list) else [(para, {})]
+        for txt, o in parts:
+            r = p.add_run(); r.text = txt
+            f = r.font; f.size = Pt(o.get("size", size)); f.bold = o.get("bold", bold)
+            f.color.rgb = rgb(o.get("color", color)); f.name = FONT
+            rPr = r._r.get_or_add_rPr(); rPr.set("lang", "ar-OM")
+            cs = etree.SubElement(rPr, qn("a:cs")); cs.set("typeface", FONT)
+
+def box(sl, name, x, y, w, h, fill, runs, alpha=None, ring=None, radius=0.1, size=18, color=CREAM,
+        bold=False, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE, spacing=None,
+        kind=MSO_SHAPE.ROUNDED_RECTANGLE, margin=0.15):
+    s = shape(sl, kind, name, x, y, w, h, fill, alpha, line=ring)
+    if kind == MSO_SHAPE.ROUNDED_RECTANGLE: s.adjustments[0] = radius
+    tf = s.text_frame; tf.word_wrap = True
+    tf.margin_left = tf.margin_right = Inches(margin); tf.margin_top = tf.margin_bottom = Inches(margin * 0.6)
+    tf.vertical_anchor = anchor
+    fill_tf(tf, runs, size, color, bold, align, spacing)
     return s
 
 def text(sl, name, x, y, w, h, runs, size=18, color=CREAM, bold=False,
@@ -77,11 +103,12 @@ def caption(sl, title, sub):
     text(sl, "!!capsub", 0.7, 1.15, 11.9, 0.5, sub, size=20, color=CREAM, align=PP_ALIGN.RIGHT)
 
 STEPS = ["البداية", "صفين ٣٧هـ", "التحكيم", "المحكِّمة", "مفترق الطريق", "الإباضية"]
-def timeline(sl, active):
+def timeline(sl, active, steps=None):
+    steps = steps or STEPS
     x0, x1, y = 1.2, 12.1, 6.85
     shape(sl, MSO_SHAPE.RECTANGLE, "!!tl_line", x0, y - 0.01, x1 - x0, 0.02, MUTED, alpha=60)
-    n = len(STEPS)
-    for i, s in enumerate(STEPS):
+    n = len(steps)
+    for i, s in enumerate(steps):
         cx = x1 - i * (x1 - x0) / (n - 1)          # right-to-left
         done = i <= active
         circle(sl, f"tl{i}", cx, y, 0.16, GOLD if done else MUTED)
@@ -280,6 +307,8 @@ text(sl, "!!quote_t", 1.4, 5.8, 10.53, 0.65,
      "من الخطأ العلمي البيّن والغلط المنهجي الفاحش إدراج الإباضية ضمن الخوارج",
      size=16, bold=True, color=GOLD)
 
+exec(open(__file__.replace("build_deck.py", "part2.py"), encoding="utf-8").read())
+
 # ---------------- transitions: Morph (fallback: fade) ----------------
 MORPH = ('<mc:AlternateContent xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" '
          'xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">'
@@ -294,5 +323,5 @@ for i, s in enumerate(prs.slides):
     if anchor is None: anchor = el.find(qn("p:cSld"))
     anchor.addnext(etree.fromstring(MORPH))
 
-out = "/home/user/codex-skill/ibadi-presentation/الجزء1_قصة_التحكيم.pptx"
+out = "/home/user/codex-skill/ibadi-presentation/عرض_المذهب_الإباضي.pptx"
 prs.save(out); print(out)

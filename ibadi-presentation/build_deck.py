@@ -267,11 +267,9 @@ MORPH = ('<mc:AlternateContent xmlns:mc="http://schemas.openxmlformats.org/marku
          'xmlns:p14="http://schemas.microsoft.com/office/powerpoint/2010/main" Requires="p159">'
          '<p:transition spd="slow" p14:dur="1600"><p159:morph option="byObject"/></p:transition></mc:Choice>'
          '<mc:Fallback><p:transition spd="slow"><p:fade/></p:transition></mc:Fallback></mc:AlternateContent>')
-# lesson order: title, tamheed, definition, then the origin story
+# lesson order: title, tamheed (with the definition), then the origin story
 ids = prs.slides._sldIdLst
-_tam, _def = ids[7], ids[8]
-for e in (_tam, _def): ids.remove(e)
-ids.insert(1, _tam); ids.insert(2, _def)
+_tam = ids[7]; ids.remove(_tam); ids.insert(1, _tam)
 for i, s in enumerate(prs.slides):
     if i == 0: continue
     el = s._element

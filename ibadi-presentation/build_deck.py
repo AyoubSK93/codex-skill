@@ -156,8 +156,8 @@ text(sl, "!!cap", 0.7, 2.3, 11.9, 1.3, "المذهب الإباضي", size=66, b
 text(sl, "!!capsub", 0.7, 3.65, 11.9, 0.6, "النشأة · سبب التسمية · أئمة المذهب", size=24, color=CREAM)
 
 # ---------------- Slide 2: one ummah ----------------
-sl = new_slide('[٢٥ ثانية] نشأة المذهب الإباضي… ولنفهمها نرجع إلى البداية: كان المسلمون أمة واحدة.\nثم جاءت أحداث الفتنة زمن الصحابة، فكانت حجر الأساس لافتراق الأمة إلى طوائف ومذاهب، والخلاف كان سياسيًا في الدرجة الأولى: على منصب الخلافة.\n(للاستزادة من التمهيد: مدرستا أهل الرأي وأهل الحديث ظهرتا أواخر الدولة الأموية، ومنهما المذاهب الأربعة، والجعفري والزيدي تمايزا بعد كربلاء.)')
-caption(sl, "في البداية… أمة واحدة", "ثم جاءت أحداث الفتنة زمن الصحابة، وكانت حجر الأساس لافتراق الأمة")
+sl = new_slide('[٢٥ ثانية] نشأة المذهب الإباضي… ولنفهمها نرجع إلى البداية: كان المسلمون أمة واحدة.\nثم وقعت الفتنة، وافترق الناس.')
+caption(sl, "في البداية… أمة واحدة", "ثم وقعت الفتنة زمن الصحابة… فافترق الناس")
 circle(sl, "c2", 6.667, 3.9, 3.4, GOLD, alpha=30)
 circle(sl, "c1", 6.667, 3.9, 3.4, GOLD, alpha=30, ring=GOLD)
 text(sl, "!!c1_t", 5.17, 2.55, 3.0, 0.5, "المسلمون", size=24, bold=True)
@@ -267,9 +267,11 @@ MORPH = ('<mc:AlternateContent xmlns:mc="http://schemas.openxmlformats.org/marku
          'xmlns:p14="http://schemas.microsoft.com/office/powerpoint/2010/main" Requires="p159">'
          '<p:transition spd="slow" p14:dur="1600"><p159:morph option="byObject"/></p:transition></mc:Choice>'
          '<mc:Fallback><p:transition spd="slow"><p:fade/></p:transition></mc:Fallback></mc:AlternateContent>')
-# lesson order: title, definition, then the origin story
+# lesson order: title, tamheed, definition, then the origin story
 ids = prs.slides._sldIdLst
-_def = ids[7]; ids.remove(_def); ids.insert(1, _def)
+_tam, _def = ids[7], ids[8]
+for e in (_tam, _def): ids.remove(e)
+ids.insert(1, _tam); ids.insert(2, _def)
 for i, s in enumerate(prs.slides):
     if i == 0: continue
     el = s._element

@@ -5,7 +5,7 @@ from pptx.enum.dml import MSO_LINE
 
 GOLD_T = "3A3324"   # dark gold tint for cards
 CARD = "18294A"
-NAV = ["التعريف", "سبب التسمية", "جابر بن زيد", "أبو عبيدة"]
+NAV = ["تمهيد", "التعريف", "سبب التسمية", "جابر بن زيد", "أبو عبيدة"]
 
 def nav(sl, i): timeline(sl, i, NAV)
 
@@ -20,6 +20,31 @@ def school(sl, key, cx, cy, d, label, color, size=16, alpha=40):
     b = box(sl, f"!!m_{key}", cx - d / 2, cy - d / 2, d, d, color, label, alpha=alpha, ring=color,
             size=size, bold=True, kind=MSO_SHAPE.OVAL, margin=0.0)
     b.text_frame.word_wrap = False
+
+# ---------------- 11: how the schools became distinct (tamheed) ----------------
+sl = new_slide(
+    "[٣٥ ثانية] تمهيد: أحداث الفتنة زمن الصحابة كانت حجر الأساس لافتراق الأمة، وأساس التمايز كان سياسيًا: الخلافة.\n"
+    "• الإباضي تمايز مبكرًا بسبب وجود قيادة من ذوي الكفاءة العلمية والفقهية والسياسية.\n"
+    "• أواخر الدولة الأموية ظهرت مدرستا أهل الرأي وأهل الحديث: أهل الرأي أسفرت عن الحنفي، وأهل الحديث عن المالكي والشافعي والحنبلي.\n"
+    "• الجعفري والزيدي تمايزا بعد كربلاء: الجعفرية سلكت مسلكًا سلميًا، والزيدية نزعت إلى المواجهة المسلحة ضد الدولة الأموية.")
+caption(sl, "كيف تمايزت المذاهب؟", "الفتنة زمن الصحابة كانت حجر الأساس… وأساس التمايز سياسي: منصب الخلافة")
+cols = [(10.6, "بعد الفتنة مباشرة"), (6.667, "أواخر الدولة الأموية"), (2.73, "بعد موقعة كربلاء")]
+for i, (cx, head) in enumerate(cols):
+    box(sl, f"!!col{i}", cx - 1.85, 1.9, 3.7, 4.45, CARD, "", radius=0.06)
+    text(sl, f"!!col{i}_t", cx - 1.75, 2.0, 3.5, 0.45, head, size=18, bold=True, color=GOLD)
+school(sl, "ibadi", 10.6, 3.55, 1.6, [[("الإباضي", {"size": 20})]], QAADA, alpha=45)
+text(sl, "!!ib_note", 8.95, 4.55, 3.3, 1.6, "تميّز بوجود قيادة من ذوي الكفاءة العلمية والفقهية والسياسية",
+     size=16, anchor=MSO_ANCHOR.TOP)
+text(sl, "!!ray_t", 5.0, 2.42, 3.33, 0.4, "مدرسة أهل الرأي", size=16, color=MUTED, bold=True)
+school(sl, "hanafi", 6.667, 3.33, 0.92, "الحنفي", "5B6B85", size=15, alpha=45)
+text(sl, "!!had_t", 5.0, 3.95, 3.33, 0.4, "مدرسة أهل الحديث", size=16, color=MUTED, bold=True)
+for key, lab, x in [("maliki", "المالكي", 7.75), ("shafii", "الشافعي", 6.667), ("hanbali", "الحنبلي", 5.58)]:
+    school(sl, key, x, 4.95, 1.0, lab, "5B6B85", size=14, alpha=45)
+school(sl, "jafari", 3.6, 3.6, 1.2, "الجعفري", "5B6B85", size=16, alpha=45)
+school(sl, "zaydi", 1.86, 3.6, 1.2, "الزيدي", "5B6B85", size=16, alpha=45)
+text(sl, "!!jf_note", 2.9, 4.4, 1.4, 0.8, ["مسلك", "سلمي"], size=16)
+text(sl, "!!zy_note", 1.16, 4.4, 1.4, 0.8, ["مواجهة", "مسلحة"], size=16)
+nav(sl, 0)
 
 # ---------------- 10: definition / eight schools ----------------
 sl = new_slide(
@@ -38,7 +63,7 @@ for key, lab, x, y in [("hanafi", "الحنفي", 6.0, 3.0), ("maliki", "الم�
 text(sl, "!!def_note", 1.0, 5.45, 5.8, 0.5, "عميده والمنظّر له: الإمام جابر بن زيد", size=18, color=GOLD, bold=True)
 circle(sl, "c2", 3.9, 6.25, 0.22, GOLD)
 circle(sl, "c1", 3.9, 6.25, 0.22, GOLD)
-nav(sl, 0)
+nav(sl, 1)
 
 # ---------------- 13: names they chose ----------------
 sl = new_slide(
@@ -60,7 +85,7 @@ box(sl, "!!why", 0.9, 2.0, 5.9, 4.25, CARD,
 box(sl, "!!nm_note", 7.25, 4.95, 5.1, 1.35, GOLD_T,
     [[("ولم يظهر مصطلح «الإباضية» قبل القرن الثالث الهجري", {"bold": True, "size": 17, "color": GOLD})],
      [("أول ظهور له: رسالة عمروس بن فتح (ت ٢٨٢هـ)", {"size": 15})]], spacing=4, radius=0.1)
-nav(sl, 1)
+nav(sl, 2)
 
 # ---------------- 14: who named them ----------------
 sl = new_slide(
@@ -86,7 +111,7 @@ box(sl, "!!reasons", 1.0, 4.95, 11.33, 1.35, CARD,
       ("١- كان المتحدث الرسمي باسم المذهب، والمناظر والمناضل علنًا عن مبادئه", {})],
      [("٢- من تميم، من كبرى قبائل البصرة، فكانت له الجرأة على مقارعة بني أمية ومحاجّتهم", {})]],
     size=17, align=PP_ALIGN.RIGHT, radius=0.08, margin=0.3)
-nav(sl, 1)
+nav(sl, 2)
 
 # ---------------- 15: why not named after Jabir ----------------
 sl = new_slide(
@@ -116,7 +141,7 @@ box(sl, "!!reasons2", 1.0, 4.95, 5.53, 1.35, CARD,
     [[("موقف الإباضية: ", {"bold": True, "color": "A9E0E5"}),
       ("حرصوا على إخفاء علاقتهم بجابر خوفًا من بطش بني أمية", {})]],
     size=16, align=PP_ALIGN.RIGHT, radius=0.08, margin=0.25)
-nav(sl, 1)
+nav(sl, 2)
 
 # ---------------- 16: they accepted the name ----------------
 sl = new_slide(
@@ -135,7 +160,7 @@ box(sl, "!!nm0", 1.0, 2.0, 5.6, 4.3, QAADA,
      [("﴿مِّلَّةَ أَبِيكُمْ إِبْرَاهِيمَ هُوَ سَمَّاكُمُ الْمُسْلِمِينَ مِن قَبْلُ﴾", {"size": 22, "color": GOLD, "bold": True})],
      [("[الحج: ٧٨]", {"size": 14, "color": "A9E0E5"})]],
     alpha=35, ring=QAADA, spacing=8, radius=0.06, margin=0.35)
-nav(sl, 1)
+nav(sl, 2)
 
 # ---------------- map helper for Jabir's life ----------------
 PLACES = {"oman": (11.6, 5.0, "عُمان"), "basra": (10.2, 2.35, "البصرة"), "hijaz": (7.6, 3.9, "الحجاز")}
@@ -163,7 +188,7 @@ box(sl, "!!bio", 0.9, 1.95, 6.0, 4.35, CARD,
 places(sl)
 person(sl, "f1", 11.6, 4.85, 0.9, GOLD)
 box(sl, "!!year", 10.95, 5.8, 1.3, 0.5, GOLD, "٢١هـ", alpha=90, size=16, bold=True, color=BG, radius=0.5)
-nav(sl, 2)
+nav(sl, 3)
 
 # ---------------- 19: Jabir - the journey ----------------
 sl = new_slide(
@@ -184,7 +209,7 @@ dashed(sl, "!!path2", 10.0, 2.45, 7.8, 3.8, "A9E0E5")
 person(sl, "f1", 10.2, 2.2, 0.9, GOLD)
 text(sl, "!!path_t", 8.7, 3.3, 2.0, 0.4, "ذهابًا وإيابًا", size=15, color="A9E0E5", bold=True)
 box(sl, "!!year", 10.6, 1.9, 2.3, 0.45, GOLD, "أمضى حياته فيها", alpha=90, size=14, bold=True, color=BG, radius=0.5)
-nav(sl, 2)
+nav(sl, 3)
 
 # ---------------- 20: testimonies ----------------
 sl = new_slide(
@@ -203,7 +228,7 @@ for i, (who, q) in enumerate(quotes):
         align=PP_ALIGN.RIGHT, spacing=4, radius=0.08, margin=0.25)
 box(sl, "!!q_note", 0.93, 5.75, 11.4, 0.6, GOLD_T, "ابن حزم: أنكر أي إجماع يخرج عنه جابر بن زيد",
     size=17, bold=True, color=GOLD, radius=0.5)
-nav(sl, 2)
+nav(sl, 3)
 
 # ---------------- 23: students ----------------
 sl = new_slide(
@@ -227,7 +252,7 @@ for i, (n, d) in enumerate(studs):
 text(sl, "!!oth_h", 0.8, 2.3, 3.0, 0.4, "ومن غير أتباعه", size=17, bold=True, color=MUTED)
 for i, n in enumerate(["قتادة", "عمرو بن دينار", "يعلى بن مسلم"]):
     box(sl, f"!!oth{i}", 1.0, 2.85 + i * 0.85, 2.6, 0.65, "3A4558", n, size=16, bold=True, radius=0.3)
-nav(sl, 2)
+nav(sl, 3)
 
 # ---------------- 24: works ----------------
 sl = new_slide(
@@ -249,7 +274,7 @@ for i, (t, sub, d, col) in enumerate(works):
          [[(t, {"bold": True, "size": 26 if i == 1 else 21, "color": col if col != "5B6B85" else CREAM})],
           [(sub, {"size": 16, "color": MUTED, "bold": True})], [(d, {"size": 15})]],
          anchor=MSO_ANCHOR.TOP, spacing=6)
-nav(sl, 2)
+nav(sl, 3)
 
 # ---------------- 25: death ----------------
 sl = new_slide(
@@ -269,7 +294,7 @@ box(sl, "!!q0", 6.83, 4.55, 5.5, 1.6, CARD,
 box(sl, "!!q1", 1.0, 4.55, 5.5, 1.6, CARD,
     [[("قتادة", {"bold": True, "size": 18, "color": GOLD})], [("«اليوم دُفن علم الأرض»", {"size": 20})]],
     spacing=4, radius=0.08)
-nav(sl, 2)
+nav(sl, 3)
 
 # ---------------- 26: Abu Ubayda - succession ----------------
 sl = new_slide(
@@ -293,7 +318,7 @@ box(sl, "!!bio", 0.9, 1.95, 5.3, 4.35, CARD,
      [("• وُلد في البصرة نحو ٤٥هـ في صدر الدولة الأموية، وأمضى حياته كلها في موطنه", {"size": 17})],
      [("• كان ممتعًا بإحدى عينيه، ثم مُتّع بكلتا عينيه آخر حياته", {"size": 17})]],
     align=PP_ALIGN.RIGHT, spacing=8, radius=0.06, margin=0.3)
-nav(sl, 3)
+nav(sl, 4)
 
 # ---------------- 27: Abu Ubayda - rank ----------------
 sl = new_slide(
@@ -319,5 +344,5 @@ box(sl, "!!tab", 6.85, 5.0, 5.48, 1.4, CARD,
 box(sl, "!!meth", 1.0, 5.0, 5.48, 1.4, GOLD_T,
     [[("قال: ", {"bold": True, "color": MUTED}), ("«من لم يكن له أستاذ من الصحابة فليس هو على شيء من الدين»", {"bold": True, "color": GOLD})]],
     size=17, radius=0.08, margin=0.2)
-nav(sl, 3)
+nav(sl, 4)
 

@@ -150,16 +150,13 @@ def conn(sl, name, x1, y1, x2, y2, color=MUTED):
     c.name = name; c.line.color.rgb = rgb(color); c.line.width = Pt(2.5)
 
 # ---------------- Slide 1: title ----------------
-sl = new_slide('[٢٠ ثانية] السلام عليكم. درسي عن المذهب الإباضي: نشأته، وسبب تسميته، وأئمته.\nوقبل التعريفات… أحكي لكم قصة قصيرة، لأن المذهب لا يُفهم إلا إذا عرفنا من أين بدأ.')
+sl = new_slide('[١٥ ثانية] السلام عليكم. درسي عن المذهب الإباضي، وعناصره: النشأة، وسبب التسمية، ونبذة عن أئمة المذهب.')
 text(sl, "!!kicker", 0.7, 1.7, 11.9, 0.5, "تاريخ التشريع · ظهور المذاهب الفقهية · الدرس (٩)", size=18, color=MUTED)
 text(sl, "!!cap", 0.7, 2.3, 11.9, 1.3, "المذهب الإباضي", size=66, bold=True, color=GOLD)
 text(sl, "!!capsub", 0.7, 3.65, 11.9, 0.6, "النشأة · سبب التسمية · أئمة المذهب", size=24, color=CREAM)
-circle(sl, "c2", 6.667, 5.1, 0.28, GOLD)
-circle(sl, "c1", 6.667, 5.1, 0.28, GOLD)
-text(sl, "!!hint", 0.7, 5.55, 11.9, 0.5, "قصة تبدأ في صِفِّين...", size=20, color=MUTED)
 
 # ---------------- Slide 2: one ummah ----------------
-sl = new_slide('[٢٥ ثانية] في البداية كان المسلمون أمة واحدة.\nثم جاءت أحداث الفتنة زمن الصحابة، فكانت حجر الأساس لافتراق الأمة إلى طوائف ومذاهب، والخلاف كان سياسيًا في الدرجة الأولى: على منصب الخلافة.\n(للاستزادة من التمهيد: مدرستا أهل الرأي وأهل الحديث ظهرتا أواخر الدولة الأموية، ومنهما المذاهب الأربعة، والجعفري والزيدي تمايزا بعد كربلاء.)')
+sl = new_slide('[٢٥ ثانية] نشأة المذهب الإباضي… ولنفهمها نرجع إلى البداية: كان المسلمون أمة واحدة.\nثم جاءت أحداث الفتنة زمن الصحابة، فكانت حجر الأساس لافتراق الأمة إلى طوائف ومذاهب، والخلاف كان سياسيًا في الدرجة الأولى: على منصب الخلافة.\n(للاستزادة من التمهيد: مدرستا أهل الرأي وأهل الحديث ظهرتا أواخر الدولة الأموية، ومنهما المذاهب الأربعة، والجعفري والزيدي تمايزا بعد كربلاء.)')
 caption(sl, "في البداية… أمة واحدة", "ثم جاءت أحداث الفتنة زمن الصحابة، وكانت حجر الأساس لافتراق الأمة")
 circle(sl, "c2", 6.667, 3.9, 3.4, GOLD, alpha=30)
 circle(sl, "c1", 6.667, 3.9, 3.4, GOLD, alpha=30, ring=GOLD)
@@ -270,6 +267,9 @@ MORPH = ('<mc:AlternateContent xmlns:mc="http://schemas.openxmlformats.org/marku
          'xmlns:p14="http://schemas.microsoft.com/office/powerpoint/2010/main" Requires="p159">'
          '<p:transition spd="slow" p14:dur="1600"><p159:morph option="byObject"/></p:transition></mc:Choice>'
          '<mc:Fallback><p:transition spd="slow"><p:fade/></p:transition></mc:Fallback></mc:AlternateContent>')
+# lesson order: title, definition, then the origin story
+ids = prs.slides._sldIdLst
+_def = ids[7]; ids.remove(_def); ids.insert(1, _def)
 for i, s in enumerate(prs.slides):
     if i == 0: continue
     el = s._element
